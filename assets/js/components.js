@@ -1,4 +1,4 @@
-/** Shared site shell: header, navigation, loader and footer. */
+/** Shared site shell: header, navigation and footer. */
 (function () {
     'use strict';
 

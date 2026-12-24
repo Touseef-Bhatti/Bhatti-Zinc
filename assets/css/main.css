@@ -14,8 +14,8 @@
     --border-light: #E8E8E8;
 
     /* Text — deep blacks & grays */
-    --text-xs: #6D6D6D;
-    --text-sm: #6F6F6F;
+    --text-xs: #6B6B6B;
+    --text-sm: #6B6B6B;
     --text-mid: #555555;
     --text: #222222;
     --black: #0A0A0A;
@@ -601,98 +601,6 @@ section {
 }
 
 /* ===================================================
-   SITE LOADER
-   =================================================== */
-#site-loader {
-    position: fixed;
-    inset: 0;
-    background: var(--black);
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.5s, visibility 0.5s;
-}
-
-#site-loader.loaded {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.loader-inner {
-    text-align: center;
-}
-
-.loader-logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: loaderFadeIn 0.6s var(--ease-out) 0.2s forwards;
-}
-
-.loader-logo-badge {
-    width: 64px;
-    height: 64px;
-    background: #FFFFFF;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.3);
-}
-
-.loader-logo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-.loader-logo-text {
-    font-family: var(--font-display);
-    font-size: 1.9rem;
-    font-weight: 600;
-    color: var(--white);
-    letter-spacing: 0.08em;
-}
-
-.loader-bar {
-    width: 120px;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.12);
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 2px;
-}
-
-.loader-bar span {
-    display: block;
-    height: 100%;
-    background: var(--zinc-light);
-    animation: loaderBar 1.2s var(--ease-out) 0.4s forwards;
-    transform: scaleX(0);
-    transform-origin: left;
-    border-radius: 2px;
-}
-
-@keyframes loaderFadeIn {
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes loaderBar {
-    to {
-        transform: scaleX(1);
-    }
-}
-
-/* ===================================================
    HEADER
    =================================================== */
 #site-header {
@@ -877,7 +785,7 @@ section {
 
 .nav-list>li>a {
     font-family: var(--font-label);
-    font-size: 0.99rem;
+    font-size: 0.94rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -1285,54 +1193,9 @@ section {
 }
 
 .mobile-nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 26px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.mobile-logo-badge {
-    width: 38px;
-    height: 38px;
-    background: #FFFFFF;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    flex-shrink: 0;
-}
-
-.mobile-logo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-.mobile-logo-text {
-    display: flex;
-    flex-direction: column;
-}
-
-.mobile-logo-name {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.1;
-}
-
-.mobile-logo-tagline {
-    font-family: var(--font-label);
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
-    margin-top: 2px;
+    width: max-content;
+    margin: 0 0 26px;
+    margin-right: 0;
 }
 
 .mobile-nav-list {
@@ -3628,11 +3491,11 @@ section {
     min-width: 0;
 }
 
-.facility-mark span {
-    font-family: var(--font-display);
-    font-size: clamp(4rem, 10vw, 6rem);
-    font-weight: 300;
-    color: var(--border);
+.facility-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
 }
 
 .team-section {
@@ -3645,6 +3508,13 @@ section {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
     margin-top: 60px;
+}
+
+.about-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .team-card {
@@ -3843,6 +3713,10 @@ section {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.product-main-image img.zinc-oxide-product-image {
+    object-fit: contain;
 }
 
 .product-thumbnails {
@@ -4874,6 +4748,56 @@ select.form-control {
     gap: 16px;
 }
 
+.trade-cta-button,
+.trade-cta-button:hover,
+.trade-cta-button:focus-visible,
+.careers-cta-banner .career-cta-primary,
+.careers-cta-banner .career-cta-primary:hover,
+.careers-cta-banner .career-cta-primary:focus-visible {
+    background: #FFFFFF;
+    color: #123D1B;
+    border-color: #FFFFFF;
+}
+
+.trade-cta-secondary,
+.trade-cta-secondary:hover,
+.trade-cta-secondary:focus-visible {
+    background: rgba(10, 48, 19, 0.42);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.82);
+}
+
+.trade-cta-secondary:hover,
+.trade-cta-secondary:focus-visible {
+    background: #FFFFFF;
+    color: #123D1B;
+    border-color: #FFFFFF;
+}
+
+.trade-incoterms-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.trade-hs-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.trade-table-scroll {
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.trade-table-scroll table {
+    min-width: 620px;
+}
+
 .careers-cta-banner .career-cta-primary {
     background: #FFFFFF;
     color: #14501E;
@@ -4888,15 +4812,15 @@ select.form-control {
 }
 
 .careers-cta-banner .career-cta-whatsapp {
-    background: #128C4A;
-    color: #FFFFFF;
-    border-color: #128C4A;
-}
-
-.careers-cta-banner .career-cta-whatsapp:hover {
     background: #0F713C;
     color: #FFFFFF;
     border-color: #0F713C;
+}
+
+.careers-cta-banner .career-cta-whatsapp:hover {
+    background: #0B5C30;
+    color: #FFFFFF;
+    border-color: #0B5C30;
 }
 
 .careers-cta-banner .career-cta-about {
@@ -5349,64 +5273,6 @@ select.form-control {
     gap: 60px;
 }
 
-.footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.footer-logo-badge {
-    width: 42px;
-    height: 42px;
-    background: #FFFFFF;
-    border: 1px solid var(--border-light);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    flex-shrink: 0;
-    transition: transform var(--trans-med) var(--ease-out), box-shadow var(--trans-med) var(--ease-out);
-}
-
-.footer-logo:hover .footer-logo-badge {
-    transform: translateY(-1px) scale(1.03);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-}
-
-.footer-logo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-.footer-logo-text {
-    display: flex;
-    flex-direction: column;
-}
-
-.footer-logo .logo-name {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--black);
-    line-height: 1.1;
-}
-
-.footer-logo .logo-tagline {
-    font-family: var(--font-label);
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-sm);
-    margin-top: 2px;
-}
-
 .footer-about {
     font-size: 1rem;
     color: rgba(0, 0, 0, 0.70);
@@ -5773,9 +5639,21 @@ select.form-control {
         padding: 24px;
     }
 
-    .trade-intro-grid {
+    .trade-intro-grid,
+    .trade-incoterms-intro,
+    .trade-hs-layout {
         grid-template-columns: 1fr;
         gap: 48px;
+    }
+
+    .trade-cta-banner {
+        padding: 42px 24px;
+    }
+
+    .trade-cta-actions .btn {
+        width: 100%;
+        max-width: 360px;
+        justify-content: center;
     }
 
     .contact-grid {
@@ -5850,6 +5728,10 @@ select.form-control {
 
 /* 768px — tablet portrait */
 @media (max-width: 768px) {
+    .about-team-grid {
+        grid-template-columns: 1fr;
+    }
+
     :root {
         --header-h: 60px;
     }
@@ -7051,38 +6933,6 @@ select.form-control {
         padding-left: 20px;
         padding-right: 48px;
     }
-}
-
-/* Match the footer brand lockup to the always-on header logo treatment. */
-.footer-logo {
-    width: max-content;
-    padding: 5px 14px 5px 6px;
-    border: 1px solid rgba(20, 80, 30, 0.32);
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--zinc) 0%, var(--zinc-dark) 52%, var(--zinc-deep) 100%);
-    box-shadow: 0 8px 24px rgba(20, 80, 30, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-.footer-logo-badge {
-    background: #FFFFFF;
-    border-color: rgba(20, 80, 30, 0.28);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), 0 0 0 1.5px rgba(255, 255, 255, 0.95);
-    transform: scale(1.03);
-}
-
-.footer-logo .logo-name-main {
-    color: #FFFFFF !important;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-}
-
-.footer-logo .logo-name-accent {
-    color: #A7F3D0 !important;
-    text-shadow: 0 0 18px rgba(167, 243, 208, 0.7), 0 2px 6px rgba(0, 0, 0, 0.28);
-}
-
-.footer-logo .logo-tagline {
-    color: #FFFFFF !important;
-    opacity: 1;
 }
 
 /* Contact delivery choice popup */

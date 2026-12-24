@@ -10,20 +10,6 @@
     if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
 
     /* ----------------------------------------
-       Site Loader
-    ---------------------------------------- */
-    function revealLoader() {
-        const loader = document.getElementById('site-loader');
-        if (loader) {
-            setTimeout(function() {
-                loader.classList.add('loaded');
-            }, 1200);
-        }
-    }
-    if (document.readyState === 'complete') revealLoader();
-    else window.addEventListener('load', revealLoader, { once: true });
-
-    /* ----------------------------------------
        Header Scroll Behavior
     ---------------------------------------- */
     const header = document.getElementById('site-header');
